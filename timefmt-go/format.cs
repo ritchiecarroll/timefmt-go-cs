@@ -12,12 +12,10 @@ public static @string Format(time.Time t, @string format) {
 public static slice<byte> AppendFormat(slice<byte> buf, time.Time t, @string format) {
     var (year, month, day) = t.Date();
     var (hour, minute, second) = t.Clock();
-    nint width = default;
-    nint colons = default;
+    nint width = default, colons = default;
     byte padding = default;
     @string pending = default;
-    bool upper = default;
-    bool swap = default;
+    bool upper = default, swap = default;
     for (nint i = 0; i < len(format); i++) {
         var b = format[i]; if (b == '%') {
             i++; if (i == len(format)) {
@@ -126,10 +124,12 @@ L:
                 buf = appendString(buf, shortMonthNames[month - 1], width, padding, upper, swap);
             }
             else if (bᴛ1 is (byte)'A') { matchᴛ1 = true;
-                buf = appendString(buf, longWeekNames[t.Weekday()], width, padding, upper, swap);
+                var evalᴛ1 = t.Weekday();
+                buf = appendString(buf, longWeekNames[evalᴛ1], width, padding, upper, swap);
             }
             else if (bᴛ1 is (byte)'a') { matchᴛ1 = true;
-                buf = appendString(buf, shortWeekNames[t.Weekday()], width, padding, upper, swap);
+                var evalᴛ2 = t.Weekday();
+                buf = appendString(buf, shortWeekNames[evalᴛ2], width, padding, upper, swap);
             }
             else if (bᴛ1 is (byte)'w') { matchᴛ1 = true;
                 buf = appendInt(buf, (nint)t.Weekday(), width, padding);
@@ -346,27 +346,26 @@ internal static readonly @string smalls = "0001020304050607080910111213141516171
 
 internal static slice<byte> appendInt(slice<byte> buf, nint num, nint width, byte padding) {
     nint digits = default;
-    var matchᴛ1 = false;
-    var matchᴛ2 = num is < 0 || num < 100 && width == 2 && padding == (byte)'0' || num is < 10 || num is < 100 || num is < 1000 || num is < 10000;
-    if (!matchᴛ2) { /* default: */
+    var matchᴛ2 = (num is < 0) ? 2 : (num < 100 && width == 2 && padding == (byte)'0') ? 3 : (num is < 10) ? 4 : (num is < 100) ? 5 : (num is < 1000) ? 6 : (num is < 10000) ? 7 : 0;
+    if (matchᴛ2 == 0) { /* default: */
         fallthrough = true;
     }
-    if (fallthrough || !matchᴛ1 && num is < 0) { matchᴛ1 = true;
+    if (fallthrough || matchᴛ2 == 2) {
         return appendInt64(buf, (int64)num, width, padding);
     }
-    if (num < 100 && width == 2 && padding == (byte)'0') { matchᴛ1 = true;
+    if (matchᴛ2 == 3) {
         return append(buf, smalls.slice(num * 2, num * 2 + 2).ꓸꓸꓸ);
     }
-    if (num is < 10) { matchᴛ1 = true;
+    if (matchᴛ2 == 4) {
         digits = 1;
     }
-    else if (num is < 100) { matchᴛ1 = true;
+    else if (matchᴛ2 == 5) {
         digits = 2;
     }
-    else if (num is < 1000) {
+    else if (matchᴛ2 == 6) {
         digits = 3;
     }
-    else if (num is < 10000) { matchᴛ1 = true;
+    else if (matchᴛ2 == 7) {
         digits = 4;
     }
 

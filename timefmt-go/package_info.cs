@@ -14,6 +14,9 @@
 
 using go;
 using static go.github.com.itchyny.timefmt_go.timefmt_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -54,11 +57,13 @@ using static go.github.com.itchyny.timefmt_go.timefmt_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/itchyny/timefmt-go@v0.1.8/format.go", "format.cs", "AAcSgqiCgoKSgoKSgoKCgpSCgrSCgpSClIKCtIKUgoKkgpSCgqSClIKCpIKUgoKkgoKClKaClIKUpKSkgoKClIKCtoKkgqSkpKSkpKSkgqSCpIKClIKkgpSkpKSClKSkgpSkpIKkgpS2pKSClKS0goKClIKCgqaCgoKUlIKCgpSCgpSCgoKmgoKCgoLYgpSCgoKUtIKClIK05oKCtqSkpKSkpKSkpKSkgpS0goKmpoKCAAQegoKkpKSkpKSkpIKCgqaUgoKkgoKkgoKk2IKClIKCgpSCgoKCgoKmpoKCgpSUgqakgoKUlLSCtqSmgoKCgqamgoKUpoKClMoADh4ADh4ACRQ=")]
-[assembly: GoPositionMap("github.com/itchyny/timefmt-go@v0.1.8/parse.go", "parse.cs", "AAkUgqqCpuLigoKm0pKygoKCgoKUgoKkgqSCgpSkgqSClIKUtoKCgpSCtoK2graCtoK2graClKSClKSClIKkgpSCpIKUgqSClKSCtoK2gpSkgraClKSClIK2goKUpIK2graCgoKUgoKCgqSSgpSClKSCgoKmgoKClIKCgpSUpIKClIKkgqSygoKUgoKClICCpIKCgoKUgoKCgoKmgoKCgpS4goKUgqSkgsaCgoKUlIKCgoCCgoK2graCgoLG5oKCtoKClKSkpKSkpKSkpIKClIKClLSCgpSCgpSmgoKUgpSClIKCgoKUlIKCgoKUgoKUgpSClJTmguqCAAgKggAICoIACAqCAAgKgsaCgpSsgoKCgoKUpoKUpoKCgoKClKaClKaCgoKCgoKUgqa0", "22-26:1", "", "", "", "32:21,33:13")]
+[assembly: GoPositionMap("github.com/itchyny/timefmt-go@v0.1.8/format.go", "format.cs", "AAcSgqiCgoKCgoKCgoKCgpSCgrSCgpSClIKCtIKUgoKkgpSCgqSClIKCpIKUgoKkgoKClKaClIKUpKSkgoKClIKCtoKkgqSkpKS0tKSkgqSCpIKClIKkgpSkpKSClKSkgpSkpIKkgpS2pKSClKS0goKClIKCgqaCgoKUlIKCgpSCgpSCgoKmgoKCgoLYgpSCgoKUtIKClIK05oKCtqSkpKSkpKSkpKSkgpS0goKmpoKCAAQegoKUpKSkpKSkpIKCgqaUgoKkgoKkgoKk2IKClIKCgpSCgoKCgoKmpoKCgpSUgqakgoKUlLSCtqSmgoKCgqamgoKUpoKClMoADh4ADh4ACRQ=")]
+[assembly: GoPositionMap("github.com/itchyny/timefmt-go@v0.1.8/parse.go", "parse.cs", "AAgUgqqCpqLigoKmgpKCgoKCgoKUgoKkgqSCgpSkgqSClIKUtoKCgpSCtoK2graCtoK2graClKSClKSClIKkgpSCpIKUgqSClKSCtoK2gpSkgraClKSClIK2goKUpIK2graCgoKUgoKCgqSSgpSClKSCgoKmgoKClIKCgpSUpIKClIKkgqSygoKUgoKClICCpIKCgoKUgoKCgoKmgoKCgpS4goKUgqSkgsaCgoKUlIKCgoCCgoK2graCgoLG5oKCtoKClKSkpKSkpKSkpIKClIKClLSCgpSCgpSmgoKUgpSClIKCgoKUlIKCgoKUgoKUgpSClJSmgsqCyoLKgsqCyoKmgoKUrIKCgoKClKaClKaCgoKCgpSmgpSmgoKCgoKClIKmtA==", "22-26:1", "", "", "", "27:41,28:9")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.itchyny.timefmt_go;
+
+using static go.github.com.itchyny.timefmt_go.timefmt_package;
 
 [GoPackage("timefmt", ImportPath = "github.com/itchyny/timefmt-go")]
 public static partial class timefmt_package
@@ -98,9 +103,31 @@ public static partial class timefmt_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(timefmt_package.expectedColonForZFormatError)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class timefmtᴛexpectedColonForZFormatError;
-[GoMethodHost(typeof(timefmt_package.expectedFormatError)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class timefmtᴛexpectedFormatError;
-[GoMethodHost(typeof(timefmt_package.expectedZAfterColonError)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class timefmtᴛexpectedZAfterColonError;
-[GoMethodHost(typeof(timefmt_package.parseFormatError)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class timefmtᴛparseFormatError;
-[GoMethodHost(typeof(timefmt_package.parseZFormatError)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class timefmtᴛparseZFormatError;
+[GoMethodHost(typeof(timefmt_package.expectedColonForZFormatError)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class timefmtᴛexpectedColonForZFormatError;
+[GoMethodHost(typeof(timefmt_package.expectedFormatError)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class timefmtᴛexpectedFormatError;
+[GoMethodHost(typeof(timefmt_package.expectedZAfterColonError)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class timefmtᴛexpectedZAfterColonError;
+[GoMethodHost(typeof(timefmt_package.parseFormatError)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class timefmtᴛparseFormatError;
+[GoMethodHost(typeof(timefmt_package.parseZFormatError)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class timefmtᴛparseZFormatError;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class timefmtᴛexpectedColonForZFormatError {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Error(this expectedColonForZFormatError err) => timefmt_package.Error⁔(err);
+}
+partial class timefmtᴛexpectedFormatError {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Error(this expectedFormatError err) => timefmt_package.Error⁔(err);
+}
+partial class timefmtᴛexpectedZAfterColonError {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Error(this expectedZAfterColonError err) => timefmt_package.Error⁔(err);
+}
+partial class timefmtᴛparseFormatError {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Error(this parseFormatError err) => timefmt_package.Error⁔(err);
+}
+partial class timefmtᴛparseZFormatError {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Error(this parseZFormatError err) => timefmt_package.Error⁔(err);
+}
+// </MethodForwarders>
