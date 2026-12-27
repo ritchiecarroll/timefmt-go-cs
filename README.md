@@ -1,27 +1,95 @@
-# timefmt-go
+# timefmt-go-cs
 
-An unofficial C# conversion of the Go module [`github.com/itchyny/timefmt-go`](https://github.com/itchyny/timefmt-go), produced by [go2cs](https://github.com/ritchiecarroll/go2cs) as a proof of its third-party conversion path.
+[![converted by go2cs](https://cdn.jsdelivr.net/gh/ritchiecarroll/go2cs@master/docs/images/go2cs-badge.svg)](https://go2cs.net) [![Tests](https://img.shields.io/badge/Tests-417_matched_%2F_0_disclosed-brightgreen?logo=go)](https://github.com/ritchiecarroll/timefmt-go-cs/blob/nuget-0.1.8.2/VALIDATION.md) [![C# Source](https://img.shields.io/badge/C%23_Source-@0.1.8.2-512BD4?logo=dotnet)](https://github.com/ritchiecarroll/timefmt-go-cs/tree/nuget-0.1.8.2)
+[![Go module](https://img.shields.io/badge/Go_module-@v0.1.8-00ADD8?logo=go)](https://pkg.go.dev/github.com/itchyny/timefmt-go@v0.1.8) [![go2cs](https://img.shields.io/badge/go2cs-@1.26.12.1-512BD4?logo=dotnet)](https://github.com/ritchiecarroll/go2cs/tree/nuget-1.26.12.1)
 
-This repository is not affiliated with or endorsed by itchyny, the author of `github.com/itchyny/timefmt-go`, or the Go project. Go users should use the upstream module.
+[github.com/itchyny/timefmt-go](https://github.com/itchyny/timefmt-go), a Go package that formats and parses times
+with directives such as %Y-%m-%d, converted to C# by [go2cs](https://github.com/ritchiecarroll/go2cs) and published on
+NuGet as
+[nugetgo.github.com.itchyny.timefmt-go](https://www.nuget.org/packages/nugetgo.github.com.itchyny.timefmt-go).
 
-## Upstream
+This conversion is unofficial: it is made by the go2cs project, and is not affiliated with or endorsed by itchyny or
+the Go project. Go programs should use the original.
+
+It is for Go code that was converted to C# and uses this module, and C# code can call it too.
+
+## Install
+
+```
+dotnet add package nugetgo.github.com.itchyny.timefmt-go
+```
+
+The package needs .NET 10. It brings the parts of the Go standard library it uses, as the `go.*` packages of go2cs.
+
+## Example
+
+A C# program that calls the package. In a new console project, replace `Program.cs` with it.
+
+```csharp
+using timefmt = go.github.com.itchyny.timefmt_go.timefmt_package;
+using time = go.time_package;
+
+var (t, err) = timefmt.Parse("2026/12/27 09:30", "%Y/%m/%d %H:%M");
+if (err != null) throw new Exception(err.Error());
+Console.WriteLine(timefmt.Format(t, "%A, %d %B %Y, %I:%M %p"));
+```
+
+It prints (run on Linux on 2026-12-27, with the package 0.1.8.2 from nuget.org):
+
+```text
+Sunday, 27 December 2026, 09:30 AM
+```
+
+## What was tested
+
+Go's own tests of the module, converted to C# and compared test by test with `go test` on linux/amd64 on 2026-12-26,
+with go2cs 1.26.12.1: **417 matched, 0 disclosed**. A disclosed test is one that differs from Go for a known reason,
+which its proof page gives.
+
+[VALIDATION.md](VALIDATION.md) has the counts for each Go package and links the proof pages. Benchmarks and Go's
+runnable examples are not run. The tests have not been compared on Windows or macOS.
+
+## Versions
 
 | | |
 |:--|:--|
-| Module | `github.com/itchyny/timefmt-go` |
-| Version | `v0.1.8` |
-| Sum | `h1:1YEo1JvfXeAHKdjelbYr/uCuhkybaHCeTkH8Bo791OI=` |
+| Go module | `github.com/itchyny/timefmt-go` v0.1.8 |
+| Checksum | `h1:1YEo1JvfXeAHKdjelbYr/uCuhkybaHCeTkH8Bo791OI=` |
+| NuGet package | 0.1.8.2, from the tag [nuget-0.1.8.2](https://github.com/ritchiecarroll/timefmt-go-cs/tree/nuget-0.1.8.2) |
+| go2cs | 1.26.12.1 |
+| Go standard library | Go 1.26.12 |
 
-## NuGet
+A rebuild of the same Go version adds a fourth, revision part: `0.1.8.N`, where N counts up from 1. The package holds
+one assembly, the module's root package.
 
-Published as
-[`nugetgo.github.com.itchyny.timefmt-go`](https://www.nuget.org/packages/nugetgo.github.com.itchyny.timefmt-go) 0.1.8,
-rebuilt as 0.1.8.2 from this repository's tag `nuget-0.1.8.2`. A rebuild of the same Go version adds a fourth, revision
-part: `0.1.8.N`, where N counts up from 1. The package holds one assembly, the module's root package.
+## Differences and limits
 
-unofficial go2cs C# conversion of github.com/itchyny/timefmt-go v0.1.8, built on the Go 1.26.12 standard library; not
-affiliated with or endorsed by itchyny or the Go project. Security: the Go standard library this package
-is built on includes no Go security fixes released after Go 1.26.12; review before any production use.
+- The C# API is the Go API. Methods are extension methods, so the namespace that holds the package needs a `using` of
+  its own. A pointer is `ж<T>`, and `.Value` reads through it. A Go string is `@string`. A Go error is a result, not
+  an exception, so check it.
+- It is usually slower than the Go original ([why](https://go2cs.net/FAQ.html#is-converted-code-slower-than-go)). The
+  speed of this package has not been measured.
+- It is compiled against the `go.*` packages of go2cs 1.26.12.1. A later release can need a rebuild of this package.
+- The Go standard library in it is that of Go 1.26.12, without the security fixes that Go released later. Review it
+  before any use in production.
+
+[Consuming converted Go from C#](https://go2cs.net/ConsumingGoFromCSharp.html) shows how each part of Go looks in C#,
+and [Limitations](https://go2cs.net/Limitations.html) has the differences in general.
+
+## Convert it yourself
+
+You need Go 1.26 and the .NET 10 SDK.
+
+```
+dotnet tool install -g go2cs --version 1.26.12.1
+git clone --branch v0.1.8 https://github.com/itchyny/timefmt-go
+cd timefmt-go
+go2cs -recurse=nuget . ../timefmt-go-converted
+```
+
+The C# project is then under `src/github.com/itchyny/timefmt-go` in the output folder, and `dotnet build` builds it.
+It can differ from this repository in small things, such as the first lines of each file, which name the version of
+the module.
 
 ## What is here
 
@@ -29,7 +97,7 @@ is built on includes no Go security fixes released after Go 1.26.12; review befo
 |:--|:--|
 | `timefmt-go/*.cs`, `timefmt-go/github.com.itchyny.timefmt-go.csproj` | the module's root package: C# generated by go2cs from the Go source. Do not edit it: change the Go module and convert again. |
 | `timefmt-go/Directory.Build.targets` | written by the nugetgo pack: the assembly's copyright names the upstream holders |
-| `timefmt-go/nuget/README.md` | the package's README on nuget.org: its About section is written by hand, and the nugetgo pack rewrites only its generated block |
+| `timefmt-go/nuget/README.md` | the package's README on nuget.org: the nugetgo pack rewrites its generated block, and the rest is written by hand |
 | `Directory.Build.props`, `Directory.Build.targets` | the build settings go2cs generated; `GoStdLibVersion` is set here |
 | `LICENSE` | the upstream license, verbatim (MIT) |
 | `VALIDATION.md`, `index.md` | the validation summary the NuGet package ships, and its proof page, byte for byte as packed |
@@ -37,7 +105,7 @@ is built on includes no Go security fixes released after Go 1.26.12; review befo
 The module sits one directory below the root build files on purpose: `timefmt-go/Directory.Build.targets` imports the
 nearest `Directory.Build.targets` above its own directory, which is the root one.
 
-## Building
+### Build this source
 
 ```
 cd timefmt-go
@@ -47,7 +115,7 @@ dotnet build github.com.itchyny.timefmt-go.csproj -c Release -p:GoStdLibVersion=
 The restore takes the `go.*` packages from nuget.org. `-p:GoStdLibVersion=1.26.12.1` pins the go2cs standard-library
 release the package was built against; without it the build takes the newest `1.26.*`.
 
-## Provenance
+### How it was made
 
 Converted with `go2cs -recurse=nuget -platforms linux/amd64` at go2cs commit `a2444c05ce`: the go.* 1.26.12.1 release
 record with two tools commits on top (the binary-compatibility guard's break-floor rule and the go2cs badge's image
@@ -55,10 +123,13 @@ address), whose runtime and source generators it carries unchanged. Built and pa
 module's Go tests were converted and compared at the same commit: 417 matched, 0 disclosed. The package ships that
 report as `VALIDATION.md`.
 
-## License
+## License and thanks
 
 The conversion is a derivative of the upstream source and carries its license. [LICENSE](LICENSE) is the upstream
 license, verbatim (MIT).
+
+The library is the work of itchyny and the contributors:
+[github.com/itchyny/timefmt-go](https://github.com/itchyny/timefmt-go). Thank you.
 
 ## For the module's maintainers
 
