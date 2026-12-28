@@ -9,7 +9,7 @@ Both sides of every reading were built with `-tags purego,safe,noasm`; the conve
 
 | Package | Matched | Disclosed | Input digest | Proof |
 |:--|--:|--:|:--|:--|
-| `github.com/itchyny/timefmt-go` | 417 | 0 | `sha256-00664c1f0714915c063e9b0faed2453b6723eb6b2ad699f9da3f7b81aa707219` | [index.md](index.md) |
+| `github.com/itchyny/timefmt-go` | 417 | 0 | `sha256-f2860c05c4328bd96aca7b34ebd138647e86f511c1834acb763cbd441350ef3c` | [index.md](index.md) |
 
 **Total: 417 matched · 0 disclosed** across 1 package(s).
 
